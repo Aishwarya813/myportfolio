@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Online Application and Registration Form built with HTML5, CSS3, JavaScript, jQuery, and PHP by Aishwarya J M.">
+  <title>Online Registration Form | Aishwarya J M</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Primary navigation">
+      <a href="index.html" class="logo">
+        <span class="logo-mark" aria-hidden="true">AJ</span>
+        <span>Aishwarya <span class="gradient-text">J M</span></span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="education.html">Education</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="biodata.html">Bio-data</a></li>
+        <li><a href="certificates.html">Certificates</a></li>
+        <li><a href="registration.html" class="nav-cta-link active" aria-current="page">Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="page-header container">
+      <span class="eyebrow">HTML &bull; CSS &bull; JavaScript &bull; jQuery &bull; PHP</span>
+      <h1>Online Application &amp; <span class="gradient-text">Registration Form</span></h1>
+      <p>Complete the student application form below. Upon clicking <strong>Submit Application</strong>, your validated details are processed by PHP and displayed as a formatted summary.</p>
+    </section>
+
+    <section class="section" style="padding-top: 1rem;">
+      <div class="container">
+        <article class="card card-static reveal" style="max-width: 860px; margin: 0 auto;">
+          <h2 class="mb-1" style="font-size: 1.45rem;">Student Event / Program Registration</h2>
+          <p class="mb-2" style="color: var(--text-muted); font-size: 0.94rem;">
+            Fields marked with <span class="required-star">*</span> are mandatory. Client-side validation runs with jQuery before submitting to <code>process_registration.php</code>.
+          </p>
+
+          <form id="registration-form" action="process_registration.php" method="POST" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="reg-fullname">Full Name <span class="required-star">*</span></label>
+                <input type="text" id="reg-fullname" name="full_name" class="form-control" placeholder="e.g., Aishwarya J M" required>
+                <span class="error-msg" id="err-fullname" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="reg-usn">USN / Roll Number <span class="required-star">*</span></label>
+                <input type="text" id="reg-usn" name="usn" class="form-control" placeholder="e.g., 4RA24CS002" required>
+                <span class="error-msg" id="err-usn" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="reg-email">Email Address <span class="required-star">*</span></label>
+                <input type="email" id="reg-email" name="email" class="form-control" placeholder="e.g., aishuaishwarya3135@gmail.com" required>
+                <span class="error-msg" id="err-email" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="reg-phone">Phone Number (10 digits) <span class="required-star">*</span></label>
+                <input type="tel" id="reg-phone" name="phone" class="form-control" placeholder="e.g., 9876543210" maxlength="10" required>
+                <span class="error-msg" id="err-phone" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="reg-dob">Date of Birth <span class="required-star">*</span></label>
+                <input type="date" id="reg-dob" name="dob" class="form-control" required>
+                <span class="error-msg" id="err-dob" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label>Gender <span class="required-star">*</span></label>
+                <div class="choice-group">
+                  <label class="choice-label"><input type="radio" name="gender" value="Female" checked> Female</label>
+                  <label class="choice-label"><input type="radio" name="gender" value="Male"> Male</label>
+                  <label class="choice-label"><input type="radio" name="gender" value="Other"> Other</label>
+                </div>
+                <span class="error-msg" id="err-gender" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="reg-college">College Name <span class="required-star">*</span></label>
+                <input type="text" id="reg-college" name="college" class="form-control" value="Rajeev Institute of Technology, Hassan" required>
+                <span class="error-msg" id="err-college" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="reg-program">Application Track / Program <span class="required-star">*</span></label>
+                <select id="reg-program" name="program" class="form-control" required>
+                  <option value="">-- Select Program / Workshop --</option>
+                  <option value="Full Stack Web Development (HTML, CSS, JS, jQuery & PHP)">Full Stack Web Development (HTML, CSS, JS, jQuery &amp; PHP)</option>
+                  <option value="Generative AI & Adobe Firefly Workshop">Generative AI &amp; Adobe Firefly Workshop</option>
+                  <option value="EduPath Career Guidance Hackathon">EduPath Career Guidance Hackathon</option>
+                  <option value="Python & Database Bootcamp">Python &amp; Database Bootcamp</option>
+                </select>
+                <span class="error-msg" id="err-program" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="reg-department">Department</label>
+                <select id="reg-department" name="department" class="form-control">
+                  <option value="Computer Science & Engineering">Computer Science &amp; Engineering</option>
+                  <option value="Information Science & Engineering">Information Science &amp; Engineering</option>
+                  <option value="Electronics & Communication">Electronics &amp; Communication</option>
+                  <option value="Artificial Intelligence & ML">Artificial Intelligence &amp; ML</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="reg-semester">Semester</label>
+                <select id="reg-semester" name="semester" class="form-control">
+                  <option value="1st Semester">1st Semester</option>
+                  <option value="3rd Semester">3rd Semester</option>
+                  <option value="5th Semester" selected>5th Semester</option>
+                  <option value="7th Semester">7th Semester</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Technical Skills &amp; Interests</label>
+              <div class="choice-group">
+                <label class="choice-label"><input type="checkbox" name="skills[]" value="HTML5 / CSS3" checked> HTML5 / CSS3</label>
+                <label class="choice-label"><input type="checkbox" name="skills[]" value="JavaScript / jQuery" checked> JavaScript / jQuery</label>
+                <label class="choice-label"><input type="checkbox" name="skills[]" value="PHP"> PHP</label>
+                <label class="choice-label"><input type="checkbox" name="skills[]" value="Python"> Python</label>
+                <label class="choice-label"><input type="checkbox" name="skills[]" value="Adobe Firefly / AI"> Adobe Firefly / AI</label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-address">Correspondence Address <span class="required-star">*</span></label>
+              <textarea id="reg-address" name="address" class="form-control" rows="3" placeholder="Enter your full residential or college correspondence address" required></textarea>
+              <span class="error-msg" id="err-address" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="choice-label">
+                <input type="checkbox" id="reg-declare" name="declaration" value="Agreed">
+                <span>I confirm that the details entered above are accurate and complete. <span class="required-star">*</span></span>
+              </label>
+              <span class="error-msg" id="err-declare" role="alert"></span>
+            </div>
+
+            <div class="btn-group mt-2">
+              <button type="submit" id="reg-submit-btn" class="btn btn-primary">Submit Application</button>
+              <button type="reset" class="btn btn-secondary">Clear Form</button>
+            </div>
+
+            <div id="reg-status" class="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </article>
+
+        <!-- Formatted Output Container rendered on Submission -->
+        <article id="registration-output" class="card card-static receipt-card" style="display: none;" aria-live="polite"></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="logo">
+            <span class="logo-mark" aria-hidden="true">AJ</span>
+            <span>Aishwarya <span class="gradient-text">J M</span></span>
+          </a>
+          <p class="mt-1" style="color: var(--text-muted); font-size: 0.92rem; max-width: 340px;">
+            5th Semester CSE student at Rajeev Institute of Technology, Hassan.
+          </p>
+        </div>
+        <div>
+          <h3 class="mb-1" style="font-size: 1rem;">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="resume.html">Resume</a></li>
+            <li><a href="education.html">Education</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="biodata.html">Bio-data</a></li>
+            <li><a href="certificates.html">Certificates</a></li>
+            <li><a href="registration.html">Online Registration Form</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="mb-1" style="font-size: 1rem;">Connect</h3>
+          <ul class="footer-links">
+            <li><a href="mailto:aishuaishwarya3135@gmail.com">aishuaishwarya3135@gmail.com</a></li>
+            <li><span style="color: var(--text-muted);">Rajeev Institute of Technology, Hassan</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="current-year">2026</span> Aishwarya J M. Built with HTML5, CSS3, JavaScript, jQuery &amp; PHP.</p>
+        <p>5th Sem CSE &bull; RIT Hassan</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">&uarr;</button>
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
